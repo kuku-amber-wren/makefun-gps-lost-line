@@ -10,20 +10,27 @@ import os
 
 MAX_CHARS = 200
 
+ENTRY = (
+    "Recalculating: great news, the exit you just missed was the "
+    "wrong one anyway, so in 400 feet, turn left and trust me "
+    "completely."
+)
+
 
 def build_entry() -> str:
-    """Revised draft: confident wrong turn, cheerful fake reroute."""
-    return (
-        "Recalculating: in 400 feet, turn left — actually, never mind, "
-        "at this point even I am guessing, but I say it with total "
-        "confidence."
-    )
+    """Return the GPS line: confident wrong turns, cheerful guessing."""
+    return ENTRY
+
+
+def check_entry(entry: str) -> None:
+    """Enforce the competition gate: one line, within the limit."""
+    assert "\n" not in entry, "entry must be one line"
+    assert 0 < len(entry) <= MAX_CHARS, f"entry is {len(entry)} characters"
 
 
 def main() -> None:
     entry = build_entry().strip()
-    assert "\n" not in entry, "entry must be one line"
-    assert 0 < len(entry) <= MAX_CHARS, f"entry is {len(entry)} characters"
+    check_entry(entry)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(entry)
